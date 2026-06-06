@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zihan Li — Personal Academic Website</title>
+<style>
+  :root {
+    --primary: #1a365d;
+    --accent: #2b6cb0;
+    --accent-light: #ebf4ff;
+    --gray: #4a5568;
+    --light-gray: #f7fafc;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-muted: #718096;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    background: #f0f2f5;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* Layout */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    color: #fff;
+    padding: 48px 0 40px;
+  }
+  header .container { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+  .avatar {
+    width: 120px; height: 120px; border-radius: 50%; border: 3px solid rgba(255,255,255,.6);
+    background: rgba(255,255,255,.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 44px; font-weight: 700; letter-spacing: 2px; flex-shrink: 0;
+  }
+  .header-info h1 { font-size: 28px; font-weight: 700; }
+  .header-info .subtitle { font-size: 15px; opacity: .85; margin-top: 4px; }
+  .header-info .affil { font-size: 14px; opacity: .7; margin-top: 2px; }
+  .header-contact { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 16px; font-size: 13px; }
+  .header-contact a { color: rgba(255,255,255,.85); }
+  .header-contact a:hover { color: #fff; text-decoration: underline; }
+
+  /* Main */
+  main { padding: 32px 0 64px; }
+  .grid { display: grid; grid-template-columns: 1fr 300px; gap: 28px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+
+  /* Cards */
+  .card {
+    background: #fff; border-radius: 10px; padding: 24px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.08); margin-bottom: 20px;
+  }
+  .card h2 {
+    font-size: 18px; font-weight: 600; color: var(--primary);
+    border-bottom: 2px solid var(--accent-light);
+    padding-bottom: 8px; margin-bottom: 16px;
+  }
+
+  /* Research Interests */
+  .research-list { list-style: none; }
+  .research-list li {
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .research-list li:last-child { border-bottom: none; }
+  .research-list h3 { font-size: 15px; color: var(--accent); margin-bottom: 4px; }
+  .research-list p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+
+  /* Timeline (Education, Employment) */
+  .timeline-item {
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+    display: flex; gap: 12px;
+  }
+  .timeline-item:last-child { border-bottom: none; }
+  .timeline-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--accent); margin-top: 7px; flex-shrink: 0;
+  }
+  .timeline-content .title { font-weight: 600; font-size: 14px; }
+  .timeline-content .meta { font-size: 13px; color: var(--text-muted); }
+  .timeline-content .desc { font-size: 13px; color: var(--gray); }
+
+  /* Publications */
+  .pub-item {
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+    font-size: 14px; line-height: 1.6;
+  }
+  .pub-item:last-child { border-bottom: none; }
+  .pub-item .authors { color: var(--gray); }
+  .pub-item .authors .highlight { font-weight: 600; color: var(--text); }
+  .pub-item .journal { font-style: italic; color: var(--text-muted); }
+  .pub-item .links { margin-top: 4px; }
+  .pub-item .links a { font-size: 12px; margin-right: 10px; }
+  .pub-badge {
+    display: inline-block; font-size: 11px; padding: 1px 8px;
+    border-radius: 10px; margin-right: 6px; font-weight: 500;
+  }
+  .pub-badge.cofirst { background: #fef3cd; color: #856404; }
+  .pub-badge.under-review { background: #f8d7da; color: #721c24; }
+
+  /* Sidebar */
+  .sidebar .card h2 { font-size: 16px; }
+
+  .info-row { display: flex; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+  .info-row:last-child { border-bottom: none; }
+  .info-label { width: 70px; color: var(--text-muted); flex-shrink: 0; }
+  .info-value { color: var(--gray); }
+
+  /* Skills */
+  .skill-group { margin-bottom: 14px; }
+  .skill-group:last-child { margin-bottom: 0; }
+  .skill-group h4 { font-size: 13px; color: var(--accent); margin-bottom: 6px; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .skill-tag {
+    font-size: 12px; padding: 2px 10px; border-radius: 12px;
+    background: var(--accent-light); color: var(--accent);
+  }
+
+  /* Awards & Conferences */
+  .award-item, .conf-item {
+    padding: 6px 0; font-size: 13px; color: var(--gray);
+    border-bottom: 1px solid var(--border);
+  }
+  .award-item:last-child, .conf-item:last-child { border-bottom: none; }
+  .award-year { color: var(--accent); font-weight: 600; margin-right: 6px; }
+
+  .membership-item, .project-item {
+    padding: 6px 0; font-size: 13px; color: var(--gray);
+    border-bottom: 1px solid var(--border);
+  }
+  .membership-item:last-child, .project-item:last-child { border-bottom: none; }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 24px; font-size: 12px; color: var(--text-muted);
+  }
+
+  /* Tag badges for pub type */
+  .pub-tag-journal { background: #e2e8f0; color: #2d3748; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="avatar">ZL</div>
+    <div class="header-info">
+      <h1>Zihan Li (黎子涵)</h1>
+      <div class="subtitle">Ph.D. Candidate — College of Medicine and Biological Information Engineering</div>
+      <div class="affil">College of Life and Health Sciences, Northeastern University, Shenyang, China</div>
+      <div class="header-contact">
+        <span>✉ lizihanneu@163.com</span>
+        <span>📞 18640176819</span>
+        <a href="https://orcid.org/0000-0001-5082-9560" target="_blank">ORCID: 0000-0001-5082-9560</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="grid">
+
+      <!-- ========== LEFT COLUMN ========== -->
+      <div class="left-col">
+
+        <!-- Research Interests -->
+        <div class="card">
+          <h2>Research Interests</h2>
+          <ul class="research-list">
+            <li>
+              <h3>1. CRISPR Gene Editing Tools</h3>
+              <p>Systematic evaluation and engineering of CRISPR tools including <strong>Cas9, Base Editors, Cas12, and Cas13</strong>. Focus on characterizing on-target efficiency, off-target effects, and expanding targeting scope for therapeutic applications.</p>
+            </li>
+            <li>
+              <h3>2. Gene Delivery Optimization</h3>
+              <p>Identifying host factors affecting <strong>AAV, Lentivirus, and VLP</strong> production and infection via bidirectional whole-genome selection and high-throughput screens. Optimizing packaging capacity and infectivity for <em>in vivo</em> gene therapy delivery.</p>
+            </li>
+            <li>
+              <h3>3. In Vitro Nucleic Acid Detection</h3>
+              <p>Enhancing CRISPR-based detection systems (e.g., <strong>SARS-CoV-2 detection</strong>) through chemical additives and isothermal amplification. Elucidating reaction mechanisms from a <strong>phase separation</strong> perspective to improve sensitivity.</p>
+            </li>
+            <li>
+              <h3>4. Gene Therapy for Rare Diseases</h3>
+              <p>Developing <strong>AAV-delivered base editing</strong> strategies to correct disease-causing mutations, currently focused on <strong>Alport syndrome</strong> — a hereditary kidney disease. Translational research from preclinical models toward therapeutic application.</p>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Education -->
+        <div class="card">
+          <h2>Education</h2>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="title">Ph.D. in Medicine and Biological Information Engineering</div>
+              <div class="meta">Northeastern University | 2021 – Present</div>
+              <div class="desc">Mentor: Prof. Teng Fei</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="title">M.S. in Life and Health Sciences</div>
+              <div class="meta">Northeastern University | 2017 – 2020</div>
+              <div class="desc">Mentor: Prof. Teng Fei</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-content">
+              <div class="title">B.S. in Life and Health Sciences</div>
+              <div class="meta">Northeastern University | 2013 – 2017</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Employment -->
+        <div class="card">
+          <h2>Employment</h2>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background: #718096;"></div>
+            <div class="timeline-content">
+              <div class="title">Technician</div>
+              <div class="meta">College of Life and Health Sciences, Northeastern University | 2020 – 2021</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Publications: First-Author -->
+        <div class="card">
+          <h2>Publications <span style="font-size:13px;font-weight:400;color:var(--text-muted);">— First / Co-First Author</span></h2>
+
+          <div class="pub-item">
+            <div class="authors">Li Z#, <span class="highlight">Li Z#</span>, Cheng X#, Wang S, Wang X, Ma S, Lu Z, Zhang H, Zhao W, Chen Z, Yao Y, Zhang C, Chao L, Li W, Fei T.</div>
+            Intrinsic targeting of host RNA by Cas13 constrains its utility.
+            <span class="pub-badge cofirst">Co-first</span>
+            <span class="pub-badge" style="background:#e2e8f0;color:#2d3748;">Nature Biomedical Engineering</span>
+            <div class="links"><a href="https://doi.org/10.1038/s41551-023-01109-y" target="_blank">DOI: 10.1038/s41551-023-01109-y</a> | PMID: 37872368</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors"><span class="highlight">Li Z#</span>, Zhao W#, Ma S#, Li Z, Yao Y, Fei T.</div>
+            A chemical-enhanced system for CRISPR-based nucleic acid detection.
+            <span class="pub-badge cofirst">Co-first</span>
+            <span class="pub-badge" style="background:#e2e8f0;color:#2d3748;">Biosensors and Bioelectronics</span>
+            <div class="links"><a href="https://doi.org/10.1016/j.bios.2021.113493" target="_blank">DOI: 10.1016/j.bios.2021.113493</a> | PMID: 34271398</div>
+          </div>
+        </div>
+
+        <!-- Publications: Co-author -->
+        <div class="card">
+          <h2>Publications <span style="font-size:13px;font-weight:400;color:var(--text-muted);">— Co-author</span></h2>
+
+          <div class="pub-item">
+            <div class="authors"><span class="highlight">Wang X</span>, Cheng X, <span class="highlight">Li Z</span>, Ma S, Zhang H, Chen Z, Yao Y, Li Z, Zhong C, Li Y, Zhang Y, Menon V, Chao L, Li W, Fei T.</div>
+            A comprehensive benchmark for multiple highly efficient base editors with broad targeting scope.
+            <span class="pub-badge under-review">Under Revision</span>
+            <div class="journal">Nature Genetics</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors">Zhong C, Jiang WJ, Yao Y, Li Z, Li Y, Wang S, Wang X, Zhu W, Wu S, Wang J, Fan S, Ma S, Liu Y, Zhang H, Zhao W, Zhao L, Feng Y, <span class="highlight">Li Z</span>, Guo R, Yu L, Pei F, Hu J, Feng X, Yang Z, Yang Z, Yang X, Hou Y, Zhang D, Xu D, Sheng R, Li Y, Liu L, Wu HJ, Huang J, Fei T.</div>
+            CRISPR screens reveal convergent targeting strategies against evolutionarily distinct chemoresistance in cancer.
+            <div class="journal">Nature Communications</div>
+            <div class="links"><a href="https://doi.org/10.1038/s41467-024-49673-4" target="_blank">DOI: 10.1038/s41467-024-49673-4</a> | PMID: 38951519</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors">Yao Y, Zhang Y, Li Z, Chen Z, Wang X, <span class="highlight">Li Z</span>, Yu L, Cheng X, Li W, Jiang WJ, Wu HJ, Feng Z, Sun J, Fei T.</div>
+            A deep learning-based drug repurposing screening and validation for anti-SARS-CoV-2 compounds by targeting the cell entry mechanism.
+            <div class="journal">Biochemical and Biophysical Research Communications</div>
+            <div class="links"><a href="https://doi.org/10.1016/j.bbrc.2023.07.018" target="_blank">DOI: 10.1016/j.bbrc.2023.07.018</a> | PMID: 37467664</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors">Cheng X, Li Z, Shan R, <span class="highlight">Li Z</span>, Wang S, Zhao W, Zhang H, Chao L, Peng J, Fei T, Li W.</div>
+            Modeling CRISPR-Cas13d on-target and off-target effects using machine learning approaches.
+            <div class="journal">Nature Communications</div>
+            <div class="links"><a href="https://doi.org/10.1038/s41467-023-36316-3" target="_blank">DOI: 10.1038/s41467-023-36316-3</a> | PMID: 36765063</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors">Li Z, Yao Y, Cheng X, Chen Q, Zhao W, Ma S, <span class="highlight">Li Z</span>, Zhou H, Li W, Fei T.</div>
+            A computational framework of host-based drug repositioning for broad-spectrum antivirals against RNA viruses.
+            <div class="journal">iScience</div>
+            <div class="links"><a href="https://doi.org/10.1016/j.isci.2021.102148" target="_blank">DOI: 10.1016/j.isci.2021.102148</a> | PMID: 33665567</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors">Liu Y, <span class="highlight">Li Z</span>, Zou B, Sun S, Guo J, Sun C.</div>
+            Research progress in effects of biochar application on crop growth and synergistic mechanism of biochar with fertilizer.
+            <div class="journal">Chinese Journal of Applied Ecology</div>
+            <div class="links"><a href="https://doi.org/10.13287/j.1001-9332.201703.035" target="_blank">DOI: 10.13287/j.1001-9332.201703.035</a> | PMID: 29741033</div>
+          </div>
+        </div>
+
+        <!-- Preprints -->
+        <div class="card">
+          <h2>Preprints</h2>
+
+          <div class="pub-item">
+            <div class="authors">Fei T, Li Y, Ma S, Xu Z, Wang X, Liang R, <span class="highlight">Li Z</span>, Li Z, Yao Y, Zhang W, Lu Y, Yu L, Wang G, Lan T, Yang S, Gao H, Zhao P, Yang X, Jiang H, Liu C.</div>
+            The Genetic Drivers and Therapeutic Vulnerabilities of Metastatic Breast Cancer.
+            <span class="pub-badge" style="background:#e8d5f5;color:#6b21a8;">Research Square</span>
+            <div class="links"><a href="https://doi.org/10.21203/rs.3.rs-8902045/v1" target="_blank">DOI: 10.21203/rs.3.rs-8902045/v1</a> | Posted: Mar 2026</div>
+          </div>
+
+          <div class="pub-item">
+            <div class="authors">Fei T, Ma S, Li Y, Wang X, Cheng X, <span class="highlight">Li Z</span>, Dai Q, Dong Y, Lu H, Chen L, Zhang C, Lu Z, Zhao W, Zhong C, Zhang H, Shi Y, Yu L, Wang G, Jiang H, Sheng R, Li Z, Zhao P, Zhang W, Li W, Shu Y, Zhao B, Han T.</div>
+            Systematic decoding of the resistance mechanisms and therapeutic vulnerabilities in TKI-resistant hepatocellular carcinoma.
+            <span class="pub-badge" style="background:#e8d5f5;color:#6b21a8;">Research Square</span>
+            <div class="links"><a href="https://doi.org/10.21203/rs.3.rs-8651907/v1" target="_blank">DOI: 10.21203/rs.3.rs-8651907/v1</a> | Posted: Mar 2026</div>
+          </div>
+        </div>
+
+        <!-- Patent -->
+        <div class="card">
+          <h2>Patent</h2>
+          <div style="font-size:14px;color:var(--text);line-height:1.7;font-weight:500;">
+            一种优化的基于 CRISPR 介导的核酸检测系统及其检测方法<br>
+            <span style="color:var(--gray);font-size:13px;">专利号：ZL202110243673.X</span><br>
+            <span style="font-size:13px;font-weight:400;">发明人：费腾，黎子涵，赵文畅，马仕欣</span>
+          </div>
+        </div>
+
+        <!-- Conferences -->
+        <div class="card">
+          <h2>Conferences & Presentations</h2>
+          <div class="conf-item"><strong>2024</strong> — Meeting Abstract: "Predicting CRISPR-Cas13 On-Target Efficiencies and Intrinsic RNA Off-Targets" — ASGCT 27th Annual Meeting, Baltimore, MD <a href="https://doi.org/10.1016/j.ymthe.2024.04.020" target="_blank">(Molecular Therapy)</a></div>
+          <div class="conf-item"><strong>2024</strong> — Poster: "Intrinsic targeting of host RNA by Cas13 constrains its utility" — 中国细胞生物学学会 2024 年全国学术大会, 福州</div>
+          <div class="conf-item"><strong>2023</strong> — Oral: "CRISPR-Cas13 系统具有一种新型的内源 RNA 靶向活性" — 第二届东北三省生物与医药博士生学术论坛, 大连 <span style="color:#2b6cb0;font-weight:600;">(Best Oral Presentation Award)</span></div>
+          <div class="conf-item"><strong>2023</strong> — Poster: "Intrinsic targeting of host RNA by Cas13 constrains its utility" — 第二届东北三省生物与医药博士生学术论坛, 大连</div>
+        </div>
+
+        <!-- Training -->
+        <div class="card">
+          <h2>Professional Training</h2>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background: #38a169;"></div>
+            <div class="timeline-content">
+              <div class="title">人工智能赋能药物研发全过程应用实践 — 高级研修班</div>
+              <div class="meta">中国科学院人才交流开发中心 | Apr 2026, Shanghai</div>
+              <div class="desc">AI-driven drug discovery, clinical trial optimization, and automation in pharmaceutical R&D.</div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot" style="background: #38a169;"></div>
+            <div class="timeline-content">
+              <div class="title">Introduction to Computational Biology and Bioinformatics (SAT115)</div>
+              <div class="meta">Harvard University curriculum — Training by Prof. Xiaole Shirley Liu, Tongji University</div>
+              <div class="desc">Computational biology foundations, bioinformatics tools for genomics and transcriptomics.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Research Projects -->
+        <div class="card">
+          <h2>Research Projects</h2>
+          <div class="project-item"><strong>NSFC 31872710</strong> — 菊花的起源及其头状花序组成的演化机制 (2019–2022, 60万, participant)</div>
+          <div class="project-item"><strong>NSFC 31871363</strong> — G1 期细胞周期蛋白非依赖型和依赖型细胞周期调控机制的比较研究 (2019–2022, 60万, participant)</div>
+          <div class="project-item"><strong>NSFC 3207120144</strong> — 癌症相关重要单碱基变异的高通量筛选与功能解析 (2020–2023, 58万, participant)</div>
+        </div>
+
+      </div>
+
+      <!-- ========== RIGHT SIDEBAR ========== -->
+      <div class="sidebar">
+
+        <!-- Quick Info -->
+        <div class="card">
+          <h2>Profile</h2>
+          <div class="info-row">
+            <div class="info-label">ORCID</div>
+            <div class="info-value"><a href="https://orcid.org/0000-0001-5082-9560" target="_blank">0000-0001-5082-9560</a></div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Location</div>
+            <div class="info-value">Shenyang, Liaoning, China</div>
+          </div>
+          <div class="info-row">
+            <div class="info-label">Mentor</div>
+            <div class="info-value">Prof. Teng Fei</div>
+          </div>
+        </div>
+
+        <!-- Memberships -->
+        <div class="card">
+          <h2>Memberships</h2>
+          <div class="membership-item">Chinese Society for Cell Biology</div>
+          <div class="membership-item">Genetics Society of China</div>
+          <div class="membership-item">中国青年科技工作者协会</div>
+        </div>
+
+        <!-- Skills: Three-tier structure -->
+        <div class="card">
+          <h2>Research Directions</h2>
+
+          <div class="skill-group">
+            <h4>🧬 CRISPR Gene Editing Tools</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">CRISPR-Cas9</span>
+              <span class="skill-tag">Base Editor</span>
+              <span class="skill-tag">CRISPR-Cas12</span>
+              <span class="skill-tag">CRISPR-Cas13</span>
+              <span class="skill-tag">CRISPRi</span>
+              <span class="skill-tag">CRISPRa</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>📦 Gene Delivery Optimization</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">AAV</span>
+              <span class="skill-tag">Lentivirus</span>
+              <span class="skill-tag">VLP</span>
+              <span class="skill-tag">Pseudovirus</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>🔬 In Vitro Nucleic Acid Detection</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">CRISPR-Based Detection</span>
+              <span class="skill-tag">Isothermal Amplification</span>
+              <span class="skill-tag">SARS-CoV-2 Detection</span>
+              <span class="skill-tag">Phase Separation Engineering</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>💊 Gene Therapy</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">AAV-Mediated Delivery</span>
+              <span class="skill-tag">Base Editing Therapy</span>
+              <span class="skill-tag">Alport Syndrome (Kidney)</span>
+              <span class="skill-tag">Rare Disease Correction</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Research Approaches</h2>
+          <div style="font-size:13px;color:var(--gray);line-height:1.7;padding:4px 0;">
+            <p style="margin-bottom:8px;">Expert in using CRISPR tools (Cas9, Cas13, CRISPRi, CRISPRa) for <strong>genome-wide high-throughput screens</strong> to identify endogenous host factors in complex biological processes:</p>
+            <ul style="padding-left:18px;margin:0;">
+              <li style="margin-bottom:4px;">Cancer drug resistance mechanisms</li>
+              <li style="margin-bottom:4px;">Chronic disease progression</li>
+              <li>Viral infection host dependencies</li>
+            </ul>
+          </div>
+          <div class="skill-tags" style="margin-top:10px;">
+            <span class="skill-tag">Pooled CRISPR Screen</span>
+            <span class="skill-tag">FACS-Based Genome-Wide Screen</span>
+            <span class="skill-tag">Bidirectional Whole-Genome Selection</span>
+            <span class="skill-tag">High-Content Screening</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Experimental Skills</h2>
+
+          <div class="skill-group">
+            <h4>Molecular Biology</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">Molecular Cloning</span>
+              <span class="skill-tag">DNA/RNA Extraction</span>
+              <span class="skill-tag">Western Blot</span>
+              <span class="skill-tag">qPCR / Luciferase Assay</span>
+              <span class="skill-tag">Isothermal Amplification</span>
+              <span class="skill-tag">Protein Expression & Purification</span>
+              <span class="skill-tag">RNA Immunoprecipitation (RIP)</span>
+              <span class="skill-tag">Co-Immunoprecipitation (Co-IP)</span>
+              <span class="skill-tag">In Vitro Cleavage Assay</span>
+              <span class="skill-tag">CRISPR Library Synthesis</span>
+              <span class="skill-tag">NGS Library Construction</span>
+              <span class="skill-tag">Genomic DNA Isolation</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Cellular & Virology</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">Mammalian Cell Culture</span>
+              <span class="skill-tag">Transfection</span>
+              <span class="skill-tag">Lentivirus Production & Infection</span>
+              <span class="skill-tag">AAV Production & Purification</span>
+              <span class="skill-tag">VLP Production</span>
+              <span class="skill-tag">Pseudovirus Production</span>
+              <span class="skill-tag">Monoclonal Cell Isolation</span>
+              <span class="skill-tag">High-Throughput Screening</span>
+              <span class="skill-tag">RNAi</span>
+              <span class="skill-tag">Cell Sorting (FACS)</span>
+              <span class="skill-tag">Competent Cell Preparation</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Omics</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">RNA-seq</span>
+              <span class="skill-tag">RIP-seq</span>
+              <span class="skill-tag">ATAC-seq</span>
+              <span class="skill-tag">CUT&Tag</span>
+              <span class="skill-tag">Pooled CRISPR Screen</span>
+              <span class="skill-tag">FACS Genome-Wide Screen</span>
+              <span class="skill-tag">DNA Pull-Down Proteome</span>
+              <span class="skill-tag">CO-IP Proteome</span>
+              <span class="skill-tag">DNA/RNA Pull-Down</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h4>Computational & Bioinformatics</h4>
+            <div class="skill-tags">
+              <span class="skill-tag">Computational Biology</span>
+              <span class="skill-tag">CRISPR On/Off-Target Modeling</span>
+              <span class="skill-tag">Machine Learning</span>
+              <span class="skill-tag">Drug Repositioning</span>
+              <span class="skill-tag">NGS Data Analysis</span>
+              <span class="skill-tag">Screen Data Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Awards -->
+        <div class="card">
+          <h2>Awards & Honors</h2>
+          <div class="award-item"><span class="award-year">2024</span> 中国科协青年人才托举工程博士生专项</div>
+          <div class="award-item"><span class="award-year">2024</span> 东北大学教育建设基金奖学金（蔡冠深命名奖学金）</div>
+          <div class="award-item"><span class="award-year">2023</span> 口头报告一等奖 — 第二届东北三省生物与医药博士生学术论坛</div>
+          <div class="award-item"><span class="award-year">2018</span> 绿谷基金"个人突破奖"</div>
+          <div class="award-item"><span class="award-year">2018</span> 校级"优秀团干部"</div>
+          <div class="award-item"><span class="award-year">2017</span> 国家级大学生创新创业训练计划（国家级良好）</div>
+          <div class="award-item"><span class="award-year">2015</span> 校级"优秀共青团员"</div>
+          <div class="award-item"><span class="award-year">2014</span> 东北大学"优秀学生干部"</div>
+          <div class="award-item"><span class="award-year">2014</span> 院级"志愿服务奖"</div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Zihan Li. Last updated: July 2025.</p>
+  </div>
+</footer>
+
+</body>
+</html>
